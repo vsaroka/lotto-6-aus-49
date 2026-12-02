@@ -7,3 +7,8 @@ Wichtig: Jede Ziehung ist unabhängig, jede Zahl hat immer dieselbe Chance von 6
 - Daten: 314 Ziehungen vom 29.11.2023 bis 28.11.2026 aus dem öffentlichen [LottoNumberArchive](https://github.com/JohannesFriedrich/LottoNumberArchive), fest in `index.html` eingebaut.
 - Installierbar als App (PWA): `manifest.webmanifest`, `sw.js` (offline nutzbar), Icons in `icons/`.
 - Hosting: GitHub Pages aus dem Branch `main`, Ordner `/`.
+
+## Daten-Update und gespeicherte Tipps
+
+- `draws.json` wird nach jeder Ziehung (Mi/Sa) automatisch von der GitHub Action `Ziehungen aktualisieren` neu erzeugt (`scripts/update_draws.py`). Die Seite lädt diese Datei beim Start, die in `index.html` eingebauten Daten sind nur die Reserve.
+- Gespeicherte Tipps liegen im Browser-Speicher (localStorage) des jeweiligen Geräts.
