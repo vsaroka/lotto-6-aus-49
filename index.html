@@ -67,7 +67,11 @@ h2{font-size:20px;font-weight:700;margin:0 0 12px;letter-spacing:-.01em}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .balls{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .ball{width:38px;height:38px;border-radius:50%;border:3px solid var(--c);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:var(--card)}
-.ball.sz{border-color:var(--brand);color:var(--brand)}
+.ball.sz{border-color:var(--brand);background:var(--brand);color:#fff}
+.draw{padding:10px 0;border-bottom:1px solid var(--line)}
+.draw:first-child{padding-top:0}
+.draw .dd{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.draw .balls{margin-top:6px}
 .verdict{font-size:15px;margin:0}
 .verdict b{font-variant-numeric:tabular-nums}
 .lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);border-top:1px solid var(--line)}
@@ -84,8 +88,7 @@ tr.jp td{font-weight:700;color:var(--brand)}
 @media(prefers-reduced-motion:reduce){.n{transition:none}}
 </style>
 </head>
-<body>
-<section class="band"><div class="wrap">
+<body><section class="band"><div class="wrap">
 <h1>Lotto 6 aus 49 Zahlenradar</h1>
 <p class="lead" id="lead">Wie oft jede Zahl in den letzten Jahren gezogen wurde. Der Rahmen zeigt die <b>relative Häufigkeit</b> von der seltensten (0&nbsp;%) bis zur häufigsten Zahl (100&nbsp;%).</p>
 <div class="main">
@@ -113,9 +116,8 @@ tr.jp td{font-weight:700;color:var(--brand)}
    <div class="balls" id="picked"></div>
   </div>
   <div class="panel">
-   <h2>Letzte Ziehung</h2>
-   <p class="hint" id="lastdate" style="margin:0"></p>
-   <div class="balls" id="last"></div>
+   <h2>Letzte 5 Ziehungen</h2>
+   <div id="last"></div>
   </div>
  </div>
 </div>
@@ -168,8 +170,8 @@ function render(){
  $("legend").innerHTML=CATS.map(k=>`<div class="lg" style="--c:${k.c}"><i></i><span><b>${k.t}</b>${k.d} · ${tally[k.k]} Zahlen</span></div>`).join("");
  const p=S.chi<65.17;
  $("chi").innerHTML=`Im gewählten Zeitraum liegt die häufigste Zahl bei <b>${S.mx}</b>, die seltenste bei <b>${S.mn}</b> Ziehungen. Ein Chi-Quadrat-Test ergibt ${S.chi.toLocaleString("de-DE",{maximumFractionDigits:1})} (Grenze 65,2 bei 48 Freiheitsgraden): ${p?"Die Unterschiede sind <b>ganz normaler Zufall</b>.":"Die Unterschiede sind etwas größer als bei reinem Zufall üblich, was bei so wenigen Ziehungen trotzdem vorkommt."}`;
- const L=S.draws[N-1];$("lastdate").textContent=fmtD(L[0]);
- $("last").innerHTML=L[1].map(n=>`<span class="ball" style="--c:${cat(S.score(n)).c}">${n}</span>`).join("")+`<span class="ball sz" style="--c:var(--brand)" title="Superzahl">${L[2]}</span>`;
+ const WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
+ $("last").innerHTML=S.draws.slice(-5).reverse().map(L=>`<div class="draw"><span class="dd">${WD[new Date(L[0]).getDay()]} ${fmtD(L[0])}</span><div class="balls">${L[1].map(n=>`<span class="ball" style="--c:${cat(S.score(n)).c}">${n}</span>`).join("")}<span class="ball sz" style="--c:var(--brand)" title="Superzahl">${L[2]}</span></div></div>`).join("")+`<p class="hint" style="margin-top:10px">Rot gefüllt am Ende: Superzahl. Farben der Zahlen wie im Tippfeld.</p>`;
  $("picked").innerHTML=picks.map(n=>`<span class="ball" style="--c:${cat(S.score(n)).c}">${n}</span>`).join("");
  detail();
 }
