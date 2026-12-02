@@ -1,0 +1,9 @@
+# Lotto Zahlenradar
+
+Web-App für Lotto 6 aus 49. Zeigt alle 49 Zahlen als Tippfeld. Die Rahmenfarbe gibt an, wie oft eine Zahl in den letzten 1, 2 oder 3 Jahren gezogen wurde (rot unter 25 %, gelb bis 50 %, orange bis 75 %, grün bis 100 %, relativ zwischen seltenster und häufigster Zahl).
+
+Wichtig: Jede Ziehung ist unabhängig, jede Zahl hat immer dieselbe Chance von 6 zu 49. Die Farben beschreiben nur die Vergangenheit.
+
+- Daten: 314 Ziehungen vom 29.11.2023 bis 28.11.2026 aus dem öffentlichen [LottoNumberArchive](https://github.com/JohannesFriedrich/LottoNumberArchive), fest in `index.html` eingebaut.
+- Installierbar als App (PWA): `manifest.webmanifest`, `sw.js` (offline nutzbar), Icons in `icons/`.
+- Hosting: GitHub Pages aus dem Branch `main`, Ordner `/`.

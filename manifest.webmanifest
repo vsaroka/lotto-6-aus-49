@@ -1,0 +1,16 @@
+{
+  "name": "Lotto Zahlenradar",
+  "short_name": "Zahlenradar",
+  "description": "Häufigkeitsstatistik der Lotto 6 aus 49 Ziehungen",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e7",
+  "theme_color": "#d4001a",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
