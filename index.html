@@ -369,7 +369,7 @@ function renderOdds(){
  $("qinfo").textContent=Q&&Q.classes?`Quoten der Ziehung vom ${lab(Q.date)} (lotto.de).`:`Die Quoten der Ziehung vom ${lab(last)} werden noch ermittelt, meist bis zum Folgetag. Die App lädt sie dann automatisch.`;
  const nd=nextDraw();const jp=Q&&Q.next_jackpot;
  $("jpbox").hidden=!jp;
- if(jp){$("jpdate").textContent="Jackpot "+lab(nd);$("jpval").textContent=jp>=1e5?"ca. "+(jp/1e6).toLocaleString("de-DE",{maximumFractionDigits:1})+" Mio. €":jp.toLocaleString("de-DE")+" Mio. €"}
+ if(jp){$("jpdate").textContent="Jackpot "+lab(nd);$("jpval").textContent=jp>=1e5?"ca. "+(jp/1e6).toLocaleString("de-DE",{maximumFractionDigits:1})+" Mio. €":"ca. "+jp.toLocaleString("de-DE")+" Mio. €"}
 }
 renderOdds();
 function meta(){$("first").textContent=fmtD(D[0][0]);$("lastd").textContent=fmtD(D[D.length-1][0]);$("stand").textContent=fmtD(D[D.length-1][0])}

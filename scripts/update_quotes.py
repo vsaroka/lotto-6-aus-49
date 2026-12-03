@@ -39,26 +39,15 @@ try:
 except Exception as e:
     print(f"::warning::Ziehung nicht lesbar: {e}")
 
-# Gewinnklassen: Liste von Objekten mit Klassennummer, Gewinnerzahl und Quote.
+# Gewinnklassen: oddsCollection mit winningClass, numberOfWinners, odds (Euro).
 classes = []
-for key, val in raw.items() if isinstance(raw, dict) else []:
-    if isinstance(val, list) and val and isinstance(val[0], dict) and any("class" in k.lower() or "odds" in k.lower() or "quot" in k.lower() for k in json.dumps(val[0]).split('"')):
-        for item in val:
-            flat = dict((p.lower(), v) for p, v in walk(item))
-            def pick(*words):
-                for p, v in flat.items():
-                    if isinstance(v, (int, float)) and all(w in p for w in words):
-                        return v
-            k = pick("class", "number") or pick("rank") or pick("class")
-            w = pick("winner") or pick("number", "of")
-            q = pick("odds") or pick("quot") or pick("amount") or pick("prize")
-            if k is not None and 1 <= int(k) <= 9:
-                classes.append({"klasse": int(k),
-                                "gewinner": None if w is None else int(w),
-                                "quote": None if q is None else float(q)})
-        if classes:
-            print(f"Gewinnklassen aus Feld '{key}'")
-            break
+for item in (raw.get("oddsCollection") or []) if isinstance(raw, dict) else []:
+    try:
+        k = int(item["winningClass"])
+        if 1 <= k <= 9:
+            classes.append({"klasse": k, "gewinner": int(item["numberOfWinners"]), "quote": float(item["odds"] or 0)})
+    except Exception as e:
+        print(f"::warning::Gewinnklasse nicht lesbar: {e}")
 if classes:
     out["classes"] = sorted(classes, key=lambda c: c["klasse"])
 
@@ -70,7 +59,8 @@ for p, v in walk(raw):
         out["next_date"] = berlin_date(v)
 
 # Jackpot der nächsten Ziehung: jackpotNew (bzw. jackpotCurrently) auf oberster Ebene.
-for key in ("jackpotNew", "jackpotCurrently"):
+# jackpotNew ist in Millionen Euro (z. B. 5 = ca. 5 Mio. €).
+for key in ("jackpotNew",):
     v = raw.get(key) if isinstance(raw, dict) else None
     if isinstance(v, (int, float)) and v > 0:
         out["next_jackpot"] = float(v)
