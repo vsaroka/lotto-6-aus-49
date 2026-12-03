@@ -1,0 +1,41 @@
+name: Ziehungen und Quoten aktualisieren
+
+on:
+  schedule:
+    # Zeiten in UTC. Ziehung Mi 18:25 und Sa 19:25 Uhr (Berlin).
+    # Am Ziehungsabend alle 20 Minuten, sonst stündlich als Nachzügler
+    # (GitHub lässt einzelne geplante Läufe manchmal ausfallen).
+    - cron: "7,27,47 17-23 * * 3,6"
+    - cron: "37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ziehungen
+        run: python scripts/update_draws.py
+      - name: Quoten und Jackpot
+        run: python scripts/update_quotes.py
+        continue-on-error: true
+      - name: Änderungen committen
+        run: |
+          git add draws.json quotes.json data/ 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nichts Neues"; exit 0; fi
+          # Nur der Abrufzeitpunkt geändert? Dann nicht committen.
+          if [ "$(git diff --cached --name-only)" = "quotes.json" ] && [ "$(git diff --cached -U0 quotes.json | grep -c '^[-+] ')" -le 2 ] && git diff --cached -U0 quotes.json | grep -q '"fetched"'; then echo "Nur Zeitstempel"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Daten aktualisiert $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
