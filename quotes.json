@@ -1,6 +1,6 @@
 {
  "source": "lotto.de",
- "fetched": "2026-12-03T06:37Z",
+ "fetched": "2026-12-03T13:01Z",
  "date": "2026-12-02",
  "numbers": [
   6,
@@ -10,5 +10,63 @@
   26,
   36
  ],
- "superzahl": 5
+ "superzahl": 5,
+ "classes": [
+  {
+   "klasse": 1,
+   "gewinner": 0,
+   "quote": null
+  },
+  {
+   "klasse": 2,
+   "gewinner": 2,
+   "quote": 631745.0
+  },
+  {
+   "klasse": 3,
+   "gewinner": 69,
+   "quote": 6347.9
+  },
+  {
+   "klasse": 4,
+   "gewinner": 456,
+   "quote": 2863.1
+  },
+  {
+   "klasse": 5,
+   "gewinner": 2708,
+   "quote": 133.7
+  },
+  {
+   "klasse": 6,
+   "gewinner": 22658,
+   "quote": 37.9
+  },
+  {
+   "klasse": 7,
+   "gewinner": 44873,
+   "quote": 16.3
+  },
+  {
+   "klasse": 8,
+   "gewinner": 384960,
+   "quote": 8.9
+  },
+  {
+   "klasse": 9,
+   "gewinner": 295417,
+   "quote": 6.0
+  }
+ ],
+ "jackpot_fields": {
+  ".game77.jackpotCurrently": 361029.4,
+  ".game77.jackpotNew": 1,
+  ".game77.jackpotNewDecimal": 1000000,
+  ".game77.oddsCollection[0].jackpot": 361029.4,
+  ".jackpotClass2New": 2,
+  ".jackpotCurrently": 1799253.4,
+  ".jackpotNew": 5,
+  ".oddsCollection[0].jackpot": 1799253.4
+ },
+ "next_jackpot": 5.0
 }
