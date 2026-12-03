@@ -103,6 +103,9 @@ input{font:16px Archivo,sans-serif;min-height:44px;padding:8px 10px;border:1px s
 .drawn b{color:var(--ink);font-variant-numeric:tabular-nums}
 .verd{margin:0;font-size:15px}
 .verd.win{color:var(--g);font-weight:700}
+.jp-box{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;background:var(--brand);color:#fff;border-radius:6px;padding:10px 16px;margin:-8px 0 24px}
+.jp-box span{font-size:14px}
+.jp-box strong{font-size:22px;font-weight:800;font-stretch:112%}
 .verdict{font-size:15px;margin:0}
 .verdict b{font-variant-numeric:tabular-nums}
 .lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);border-top:1px solid var(--line)}
@@ -122,6 +125,7 @@ tr.jp td{font-weight:700;color:var(--brand)}
 <body><section class="band"><div class="wrap">
 <h1>Lotto 6 aus 49 Zahlenradar</h1>
 <p class="lead" id="lead">Wie oft jede Zahl in den letzten Jahren gezogen wurde. Der Rahmen zeigt die <b>relative Häufigkeit</b> von der seltensten (0&nbsp;%) bis zur häufigsten Zahl (100&nbsp;%).</p>
+<div class="jp-box" id="jpbox" hidden><span id="jpdate"></span><strong id="jpval"></strong></div>
 <div class="main">
  <div>
   <div class="ticket">
@@ -220,9 +224,10 @@ tr.jp td{font-weight:700;color:var(--brand)}
   <p class="src">Daten: alle Ziehungen vom <span id="first"></span> bis <span id="lastd"></span>, aus dem öffentlichen Archiv LottoNumberArchive (J. Friedrich, GitHub), Stand <span id="stand"></span>. Nach jeder Ziehung aktualisiert die App ihre Daten automatisch. Ohne Gewähr.</p>
  </div>
  <div>
-  <h2>Die echten Gewinnchancen</h2>
+  <h2>Chancen und Quoten</h2>
+  <p class="hint" id="qinfo" style="margin:-4px 0 8px"></p>
   <div class="scroll"><table>
-   <thead><tr><th>Klasse</th><th>Richtige</th><th style="text-align:right">Chance</th></tr></thead>
+   <thead><tr><th>Kl.</th><th>Richtige</th><th style="text-align:right">Chance</th><th style="text-align:right">Gewinner</th><th style="text-align:right">Quote</th></tr></thead>
    <tbody id="odds"></tbody>
   </table></div>
   <p class="hint">Pro Tippfeld. Chance auf irgendeinen Gewinn: etwa 1&nbsp;:&nbsp;31.</p>
@@ -269,7 +274,7 @@ function renderTips(){
   let res;
   if(!r){res=`<p class="pend">Ziehung noch nicht ausgewertet.</p><form class="man" data-date="${tp.date}"><input inputmode="numeric" placeholder="Gewinnzahlen, z. B. 3 12 19 27 33 41" aria-label="Gewinnzahlen"><input inputmode="numeric" class="mz" placeholder="SZ" aria-label="Superzahl"><button class="btn" type="submit">Prüfen</button></form>`}
   else{const w=r.wins;const ws=w?Object.keys(w).sort((a,b)=>a-b).map(k=>`${w[k]}× Klasse ${k} (${ODDS[k-1][1]})`).join(", "):"";
-   res=`<p class="drawn">Gezogen${r.manual?" (selbst eingetragen)":""}: <b>${r.dr[1].join(" ")}</b> · Superzahl <b>${r.dr[2]}</b></p><p class="verd ${w&&Object.keys(w).length?"win":""}">${r.hits.length} Richtige unter deinen Zahlen${tp.sz!==null?(r.szok?", Superzahl richtig":", Superzahl falsch"):""}. ${w===null?"Gewinnklassen für dieses Teilsystem kann die App ohne Spielplan nicht berechnen.":Object.keys(w).length?"Gewinn: "+ws+".":"Leider kein Gewinn."}</p>`}
+   res=`<p class="drawn">Gezogen${r.manual?" (selbst eingetragen)":""}: <b>${r.dr[1].join(" ")}</b> · Superzahl <b>${r.dr[2]}</b></p><p class="verd ${w&&Object.keys(w).length?"win":""}">${r.hits.length} Richtige unter deinen Zahlen${tp.sz!==null?(r.szok?", Superzahl richtig":", Superzahl falsch"):""}. ${w===null?"Gewinnklassen für dieses Teilsystem kann die App ohne Spielplan nicht berechnen.":Object.keys(w).length?"Gewinn: "+ws+"."+money(tp.date,w):"Leider kein Gewinn."}</p>`}
   return `<article class="panel tipc"><div class="tiph"><b>${lab(tp.date)}</b><span>${esc(tp.name)}${tp.t>1?" · "+de(tp.t)+" Tipps":""}</span><button class="del" type="button" data-id="${tp.id}" aria-label="Tipp löschen">Löschen</button></div><div class="balls">${balls}</div>${res}</article>`}).join("")}
 function updateInfo(note=""){
  const {n,t,teil}=spiel();
@@ -353,10 +358,30 @@ function pickTip(){
 }
 $("pick").addEventListener("click",pickTip);
 $("clear").addEventListener("click",()=>{picks=[];updateInfo();render()});
-$("odds").innerHTML=ODDS.map((o,i)=>`<tr${i===0?' class="jp"':""}><td>${o[0]}</td><td>${o[1]}</td><td class="num">1 : ${o[2]}</td></tr>`).join("");
+let Q=null;
+const eurF=v=>v.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+const qOf=k=>Q&&Q.classes?Q.classes.find(c=>c.klasse===k):null;
+function money(date,w){if(!Q||Q.date!==date||!Q.classes)return " Die Quoten für diese Ziehung liegen noch nicht vor.";let sum=0,open=false;for(const k in w){const q=qOf(+k);if(q&&typeof q.quote==="number"&&q.quote>0)sum+=q.quote*w[k];else open=true}return sum?` Das sind etwa <b>${eurF(sum)}</b>${open?" (Jackpot-Quote offen)":""}.`:""}
+function nextDraw(){const t=new Date();for(let i=0;i<8;i++){const d=new Date(t);d.setDate(t.getDate()+i);const wd=d.getDay();if((wd===3&&(i>0||t.getHours()*60+t.getMinutes()<18*60+25))||(wd===6&&(i>0||t.getHours()*60+t.getMinutes()<19*60+25)))return iso(d)}}
+function renderOdds(){
+ $("odds").innerHTML=ODDS.map((o,i)=>{const q=qOf(i+1);return `<tr${i===0?' class="jp"':""}><td>${o[0]}</td><td>${o[1]}</td><td class="num">1 : ${o[2]}</td><td class="num">${q&&q.gewinner!=null?de(q.gewinner):"–"}</td><td class="num">${q&&q.quote!=null?(q.quote>0?eurF(q.quote):"unbesetzt"):"–"}</td></tr>`}).join("");
+ const last=D[D.length-1][0];
+ $("qinfo").textContent=Q&&Q.classes?`Quoten der Ziehung vom ${lab(Q.date)} (lotto.de).`:`Die Quoten der Ziehung vom ${lab(last)} werden noch ermittelt, meist bis zum Folgetag. Die App lädt sie dann automatisch.`;
+ const nd=nextDraw();const jp=Q&&Q.next_jackpot;
+ $("jpbox").hidden=!jp;
+ if(jp){$("jpdate").textContent="Jackpot "+lab(nd);$("jpval").textContent=jp>=1e5?"ca. "+(jp/1e6).toLocaleString("de-DE",{maximumFractionDigits:1})+" Mio. €":jp.toLocaleString("de-DE")+" Mio. €"}
+}
+renderOdds();
 function meta(){$("first").textContent=fmtD(D[0][0]);$("lastd").textContent=fmtD(D[D.length-1][0]);$("stand").textContent=fmtD(D[D.length-1][0])}
 meta();fillDraws();updateInfo();render();renderTips();
-fetch("draws.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length&&j[j.length-1][0]>D[D.length-1][0]){D=j;meta();render();renderTips()}}).catch(()=>{});
+const useDraws=j=>{if(Array.isArray(j)&&j.length>300&&j[j.length-1][0]>D[D.length-1][0]){D=j;meta();render();renderTips();renderOdds()}};
+function lastDue(){const t=new Date();for(let i=0;i<8;i++){const d=new Date(t);d.setDate(t.getDate()-i);const wd=d.getDay(),m=t.getHours()*60+t.getMinutes();if((wd===3&&(i>0||m>=19*60+15))||(wd===6&&(i>0||m>=20*60+15)))return iso(d)}}
+fetch("draws.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(useDraws).catch(()=>{}).finally(()=>{
+ if(D[D.length-1][0]>=lastDue())return;
+ // Eigene Daten noch nicht auf Stand: direkt bei LottOrakel-Data nachsehen.
+ fetch("https://raw.githubusercontent.com/enoks/LottOrakel-Data/main/draws.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(!Array.isArray(j))return;const cut=D[0][0];useDraws(j.filter(d=>d.date>=cut&&d.superzahl!=null).map(d=>[d.date,d.numbers.slice().sort((a,b)=>a-b),d.superzahl]))}).catch(()=>{});
+});
+fetch("quotes.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.date){Q=j;renderOdds();renderTips()}}).catch(()=>{});
 }
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 </script>

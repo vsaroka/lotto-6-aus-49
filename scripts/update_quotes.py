@@ -52,8 +52,10 @@ for key, val in raw.items() if isinstance(raw, dict) else []:
             k = pick("class", "number") or pick("rank") or pick("class")
             w = pick("winner") or pick("number", "of")
             q = pick("odds") or pick("quot") or pick("amount") or pick("prize")
-            if k is not None:
-                classes.append({"klasse": int(k), "gewinner": w, "quote": q})
+            if k is not None and 1 <= int(k) <= 9:
+                classes.append({"klasse": int(k),
+                                "gewinner": None if w is None else int(w),
+                                "quote": None if q is None else float(q)})
         if classes:
             print(f"Gewinnklassen aus Feld '{key}'")
             break
@@ -66,6 +68,24 @@ for p, v in walk(raw):
         out.setdefault("jackpot_fields", {})[p] = v
     if "next" in pl and "date" in pl and isinstance(v, (int, float)):
         out["next_date"] = berlin_date(v)
+
+# Jackpot der nächsten Ziehung: jackpotNew (bzw. jackpotCurrently) auf oberster Ebene.
+for key in ("jackpotNew", "jackpotCurrently"):
+    v = raw.get(key) if isinstance(raw, dict) else None
+    if isinstance(v, (int, float)) and v > 0:
+        out["next_jackpot"] = float(v)
+        break
+
+# Alte Quoten behalten, bis die neuen da sind (lotto.de liefert sie erst am Folgetag).
+if "classes" not in out and os.path.exists("quotes.json"):
+    try:
+        old = json.load(open("quotes.json"))
+        if old.get("classes"):
+            out = {**old, "next_jackpot": out.get("next_jackpot", old.get("next_jackpot")), "fetched": out["fetched"]}
+            if out.get("next_jackpot") is None:
+                out.pop("next_jackpot")
+    except Exception:
+        pass
 
 with open("quotes.json", "w") as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
