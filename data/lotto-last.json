@@ -1,0 +1,107 @@
+{
+ "currency": {
+  "id": 1,
+  "name": "EUR"
+ },
+ "drawDate": 1796166000000,
+ "drawNumbersCollection": [
+  {
+   "drawNumber": 8,
+   "id": 45643,
+   "index": 1
+  },
+  {
+   "drawNumber": 11,
+   "id": 45646,
+   "index": 2
+  },
+  {
+   "drawNumber": 36,
+   "id": 45649,
+   "index": 3
+  },
+  {
+   "drawNumber": 26,
+   "id": 45652,
+   "index": 4
+  },
+  {
+   "drawNumber": 20,
+   "id": 45655,
+   "index": 5
+  },
+  {
+   "drawNumber": 6,
+   "id": 45658,
+   "index": 6
+  }
+ ],
+ "extraNumber": null,
+ "game77": {
+  "currency": {
+   "id": 1,
+   "name": "EUR"
+  },
+  "drawDate": 1796166000000,
+  "gameAmount": null,
+  "gameType": {
+   "id": 3,
+   "name": "SPIEL77 Mittwoch"
+  },
+  "id": 9781,
+  "jackpotCurrently": null,
+  "jackpotNew": null,
+  "jackpotNewDecimal": null,
+  "lastDataChange": 1796232245000,
+  "numbers": "4369248",
+  "oddsCollection": null,
+  "oddsGenerationDate": null,
+  "oddsRevision": null,
+  "totalBetRevision": null,
+  "totalWinningsRevision": null,
+  "winningNumbersRevision": 1
+ },
+ "gameAmount": null,
+ "gameType": {
+  "id": 1,
+  "name": "LOTTO 6aus49 Mittwoch"
+ },
+ "id": 7264,
+ "jackpotClass2New": null,
+ "jackpotCurrently": null,
+ "jackpotNew": null,
+ "lastDataChange": 1796279342000,
+ "oddsCollection": null,
+ "oddsGenerationDate": null,
+ "oddsRevision": null,
+ "profitDistribution": null,
+ "super6": {
+  "currency": {
+   "id": 1,
+   "name": "EUR"
+  },
+  "drawDate": 1796166000000,
+  "gameAmount": null,
+  "gameType": {
+   "id": 5,
+   "name": "SUPER6 Mittwoch"
+  },
+  "id": 9778,
+  "jackpotCurrently": null,
+  "jackpotNew": null,
+  "jackpotNewDecimal": null,
+  "lastDataChange": 1796232245000,
+  "numbers": "893828",
+  "oddsCollection": null,
+  "oddsGenerationDate": null,
+  "oddsRevision": null,
+  "totalBetRevision": null,
+  "totalWinningsRevision": null,
+  "winningNumbersRevision": 1
+ },
+ "superNumber": 5,
+ "superNumber2": null,
+ "totalBetRevision": 1,
+ "totalWinningsRevision": null,
+ "winningNumbersRevision": 1
+}
