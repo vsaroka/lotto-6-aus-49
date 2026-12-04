@@ -2,7 +2,7 @@ name: Ziehungen und Quoten aktualisieren
 
 on:
   schedule:
-    # Zeiten in UTC. Ziehung Mi 18:25 und Sa 19:25 Uhr (Berlin).
+    # Zeiten in UTC (Berlin -1h). Ziehung Mi 18:25 und Sa 19:25 Uhr (Berlin).
     # Am Ziehungsabend alle 20 Minuten, sonst stündlich als Nachzügler
     # (GitHub lässt einzelne geplante Läufe manchmal ausfallen).
     - cron: "7,27,47 17-23 * * 3,6"
