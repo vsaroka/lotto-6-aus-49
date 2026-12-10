@@ -43,45 +43,271 @@
    "name": "EUR"
   },
   "drawDate": 1796770800000,
-  "gameAmount": null,
+  "gameAmount": 4981970,
   "gameType": {
    "id": 3,
    "name": "SPIEL77 Mittwoch"
   },
   "id": 9788,
-  "jackpotCurrently": null,
-  "jackpotNew": null,
-  "jackpotNewDecimal": null,
-  "lastDataChange": 1796884144000,
+  "jackpotCurrently": 1449164.8,
+  "jackpotNew": 2,
+  "jackpotNewDecimal": 2000000,
+  "lastDataChange": 1796887502000,
   "numbers": "5458542",
-  "oddsCollection": null,
-  "oddsGenerationDate": null,
-  "oddsRevision": null,
+  "oddsCollection": [
+   {
+    "id": 105591,
+    "jackpot": 1449164.8,
+    "numberOfWinners": 0,
+    "odds": 0,
+    "winningClass": 1,
+    "winningClassDescription": {
+     "winningClassDescriptionPK": {
+      "winningClass": 1
+     },
+     "winningClassName": "7 richtige Endziffern",
+     "winningClassShortName": "7 Endz."
+    }
+   },
+   {
+    "id": 105594,
+    "jackpot": null,
+    "numberOfWinners": 2,
+    "odds": 77777,
+    "winningClass": 2,
+    "winningClassDescription": {
+     "winningClassDescriptionPK": {
+      "winningClass": 2
+     },
+     "winningClassName": "6 richtige Endziffern",
+     "winningClassShortName": "6 Endz."
+    }
+   },
+   {
+    "id": 105597,
+    "jackpot": null,
+    "numberOfWinners": 14,
+    "odds": 7777,
+    "winningClass": 3,
+    "winningClassDescription": {
+     "winningClassDescriptionPK": {
+      "winningClass": 3
+     },
+     "winningClassName": "5 richtige Endziffern",
+     "winningClassShortName": "5 Endz."
+    }
+   },
+   {
+    "id": 105600,
+    "jackpot": null,
+    "numberOfWinners": 173,
+    "odds": 777,
+    "winningClass": 4,
+    "winningClassDescription": {
+     "winningClassDescriptionPK": {
+      "winningClass": 4
+     },
+     "winningClassName": "4 richtige Endziffern",
+     "winningClassShortName": "4 Endz."
+    }
+   },
+   {
+    "id": 105603,
+    "jackpot": null,
+    "numberOfWinners": 1660,
+    "odds": 77,
+    "winningClass": 5,
+    "winningClassDescription": {
+     "winningClassDescriptionPK": {
+      "winningClass": 5
+     },
+     "winningClassName": "3 richtige Endziffern",
+     "winningClassShortName": "3 Endz."
+    }
+   },
+   {
+    "id": 105606,
+    "jackpot": null,
+    "numberOfWinners": 16573,
+    "odds": 17,
+    "winningClass": 6,
+    "winningClassDescription": {
+     "winningClassDescriptionPK": {
+      "winningClass": 6
+     },
+     "winningClassName": "2 richtige Endziffern",
+     "winningClassShortName": "2 Endz."
+    }
+   },
+   {
+    "id": 105609,
+    "jackpot": null,
+    "numberOfWinners": 164912,
+    "odds": 5,
+    "winningClass": 7,
+    "winningClassDescription": {
+     "winningClassDescriptionPK": {
+      "winningClass": 7
+     },
+     "winningClassName": "1 richtige Endziffer",
+     "winningClassShortName": "1 Endz."
+    }
+   }
+  ],
+  "oddsGenerationDate": 1796887502000,
+  "oddsRevision": 1,
   "totalBetRevision": 1,
-  "totalWinningsRevision": null,
+  "totalWinningsRevision": 1,
   "winningNumbersRevision": 1
  },
- "gameAmount": null,
+ "gameAmount": 23071033.2,
  "gameType": {
   "id": 1,
   "name": "LOTTO 6aus49 Mittwoch"
  },
  "id": 7268,
- "jackpotClass2New": null,
- "jackpotCurrently": null,
- "jackpotNew": null,
- "lastDataChange": 1796884142000,
- "oddsCollection": null,
- "oddsGenerationDate": null,
- "oddsRevision": null,
- "profitDistribution": null,
+ "jackpotClass2New": 2,
+ "jackpotCurrently": 6948580.6,
+ "jackpotNew": 10,
+ "lastDataChange": 1796888405000,
+ "oddsCollection": [
+  {
+   "id": 53262,
+   "jackpot": 6948580.6,
+   "numberOfWinners": 0,
+   "odds": 0,
+   "winningClass": 1,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 1
+    },
+    "winningClassName": "6 Richtige + SZ",
+    "winningClassShortName": "6 + SZ"
+   }
+  },
+  {
+   "id": 53265,
+   "jackpot": 0,
+   "numberOfWinners": 6,
+   "odds": 210940.3,
+   "winningClass": 2,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 2
+    },
+    "winningClassName": "6 Richtige",
+    "winningClassShortName": "6"
+   }
+  },
+  {
+   "id": 53268,
+   "jackpot": 0,
+   "numberOfWinners": 26,
+   "odds": 16875.2,
+   "winningClass": 3,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 3
+    },
+    "winningClassName": "5 Richtige + SZ",
+    "winningClassShortName": "5 + SZ"
+   }
+  },
+  {
+   "id": 53271,
+   "jackpot": 0,
+   "numberOfWinners": 363,
+   "odds": 3602.8,
+   "winningClass": 4,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 4
+    },
+    "winningClassName": "5 Richtige",
+    "winningClassShortName": "5"
+   }
+  },
+  {
+   "id": 53274,
+   "jackpot": 0,
+   "numberOfWinners": 1814,
+   "odds": 200,
+   "winningClass": 5,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 5
+    },
+    "winningClassName": "4 Richtige + SZ",
+    "winningClassShortName": "4 + SZ"
+   }
+  },
+  {
+   "id": 53277,
+   "jackpot": 0,
+   "numberOfWinners": 20519,
+   "odds": 41.9,
+   "winningClass": 6,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 6
+    },
+    "winningClassName": "4 Richtige",
+    "winningClassShortName": "4"
+   }
+  },
+  {
+   "id": 53280,
+   "jackpot": 0,
+   "numberOfWinners": 32662,
+   "odds": 22.4,
+   "winningClass": 7,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 7
+    },
+    "winningClassName": "3 Richtige + SZ",
+    "winningClassShortName": "3 + SZ"
+   }
+  },
+  {
+   "id": 53283,
+   "jackpot": 0,
+   "numberOfWinners": 344208,
+   "odds": 10,
+   "winningClass": 8,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 8
+    },
+    "winningClassName": "3 Richtige",
+    "winningClassShortName": "3"
+   }
+  },
+  {
+   "id": 53286,
+   "jackpot": 0,
+   "numberOfWinners": 227929,
+   "odds": 6,
+   "winningClass": 9,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 9
+    },
+    "winningClassName": "2 Richtige + SZ",
+    "winningClassShortName": "2 + SZ"
+   }
+  }
+ ],
+ "oddsGenerationDate": 1796887501000,
+ "oddsRevision": 1,
+ "profitDistribution": 11535516.6,
  "super6": {
   "currency": {
    "id": 1,
    "name": "EUR"
   },
   "drawDate": 1796770800000,
-  "gameAmount": null,
+  "gameAmount": 2218761.25,
   "gameType": {
    "id": 5,
    "name": "SUPER6 Mittwoch"
@@ -90,18 +316,103 @@
   "jackpotCurrently": null,
   "jackpotNew": null,
   "jackpotNewDecimal": null,
-  "lastDataChange": 1796884144000,
+  "lastDataChange": 1796885702000,
   "numbers": "575972",
-  "oddsCollection": null,
-  "oddsGenerationDate": null,
+  "oddsCollection": [
+   {
+    "id": 105573,
+    "jackpot": null,
+    "numberOfWinners": 0,
+    "odds": 100000,
+    "winningClass": 1,
+    "winningClassDescription": {
+     "winningClassDescriptionPK": {
+      "winningClass": 1
+     },
+     "winningClassName": "6 richtige Endziffern",
+     "winningClassShortName": "6 Endz."
+    }
+   },
+   {
+    "id": 105576,
+    "jackpot": null,
+    "numberOfWinners": 15,
+    "odds": 6666,
+    "winningClass": 2,
+    "winningClassDescription": {
+     "winningClassDescriptionPK": {
+      "winningClass": 2
+     },
+     "winningClassName": "5 richtige Endziffern",
+     "winningClassShortName": "5 Endz."
+    }
+   },
+   {
+    "id": 105579,
+    "jackpot": null,
+    "numberOfWinners": 184,
+    "odds": 666,
+    "winningClass": 3,
+    "winningClassDescription": {
+     "winningClassDescriptionPK": {
+      "winningClass": 3
+     },
+     "winningClassName": "4 richtige Endziffern",
+     "winningClassShortName": "4 Endz."
+    }
+   },
+   {
+    "id": 105582,
+    "jackpot": null,
+    "numberOfWinners": 1728,
+    "odds": 66,
+    "winningClass": 4,
+    "winningClassDescription": {
+     "winningClassDescriptionPK": {
+      "winningClass": 4
+     },
+     "winningClassName": "3 richtige Endziffern",
+     "winningClassShortName": "3 Endz."
+    }
+   },
+   {
+    "id": 105585,
+    "jackpot": null,
+    "numberOfWinners": 14995,
+    "odds": 6,
+    "winningClass": 5,
+    "winningClassDescription": {
+     "winningClassDescriptionPK": {
+      "winningClass": 5
+     },
+     "winningClassName": "2 richtige Endziffern",
+     "winningClassShortName": "2 Endz."
+    }
+   },
+   {
+    "id": 105588,
+    "jackpot": null,
+    "numberOfWinners": 147524,
+    "odds": 2.5,
+    "winningClass": 6,
+    "winningClassDescription": {
+     "winningClassDescriptionPK": {
+      "winningClass": 6
+     },
+     "winningClassName": "1 richtige Endziffer",
+     "winningClassShortName": "1 Endz."
+    }
+   }
+  ],
+  "oddsGenerationDate": 1796887502000,
   "oddsRevision": null,
   "totalBetRevision": 1,
-  "totalWinningsRevision": null,
+  "totalWinningsRevision": 1,
   "winningNumbersRevision": 1
  },
  "superNumber": 2,
  "superNumber2": null,
  "totalBetRevision": 1,
- "totalWinningsRevision": null,
+ "totalWinningsRevision": 1,
  "winningNumbersRevision": 1
 }
