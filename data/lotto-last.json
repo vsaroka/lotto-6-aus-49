@@ -52,12 +52,12 @@
   "jackpotCurrently": null,
   "jackpotNew": null,
   "jackpotNewDecimal": null,
-  "lastDataChange": 1797441841000,
+  "lastDataChange": 1797488348000,
   "numbers": "3983132",
   "oddsCollection": null,
   "oddsGenerationDate": null,
   "oddsRevision": null,
-  "totalBetRevision": null,
+  "totalBetRevision": 1,
   "totalWinningsRevision": null,
   "winningNumbersRevision": 1
  },
@@ -70,7 +70,7 @@
  "jackpotClass2New": null,
  "jackpotCurrently": null,
  "jackpotNew": null,
- "lastDataChange": 1797442442000,
+ "lastDataChange": 1797488056000,
  "oddsCollection": null,
  "oddsGenerationDate": null,
  "oddsRevision": null,
@@ -101,7 +101,7 @@
  },
  "superNumber": 6,
  "superNumber2": null,
- "totalBetRevision": null,
+ "totalBetRevision": 1,
  "totalWinningsRevision": null,
  "winningNumbersRevision": 1
 }
