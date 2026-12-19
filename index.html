@@ -99,6 +99,16 @@ input{font:16px Archivo,sans-serif;min-height:44px;padding:8px 10px;border:1px s
 .ball.hit{background:var(--g);border-color:var(--g);color:#fff}
 .ball.sz.szhit{outline:3px solid var(--g);outline-offset:2px}
 .btn.again{margin-top:12px;min-height:40px;padding:8px 14px}
+.costs{margin-bottom:16px}
+.costh{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-bottom:12px}
+.fee{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);white-space:nowrap}
+.fee input{width:5.5em;min-height:36px;padding:4px 8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--soft);border-radius:6px;padding:10px 12px}
+.kpi span{display:block;font-size:13px;color:var(--muted)}
+.kpi b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi.pos b,td.pos{color:var(--g)}
+.kpi.neg b,td.neg{color:var(--brand)}
 .pend{color:var(--muted);font-size:14px;margin:12px 0 8px}
 .man{display:grid;grid-template-columns:minmax(0,1fr) 4.5em auto;gap:8px}
 .drawn{font-size:14px;margin:12px 0 4px;color:var(--muted)}
@@ -214,6 +224,12 @@ tr.jp td{font-weight:700;color:var(--brand)}
 <section class="band" style="padding-top:0"><div class="wrap">
  <h2 style="font-size:28px;letter-spacing:-.02em;margin-bottom:4px">Meine Tipps</h2>
  <p class="hint" style="margin:0 0 16px">Gespeichert nur auf diesem Gerät. Sobald die Ziehung in den Daten ist, wertet die App den Tipp automatisch aus. Fehlt sie noch, kannst du die Gewinnzahlen selbst eintragen.</p>
+ <div class="panel costs" id="costs" hidden>
+  <div class="costh"><h2 style="margin:0">Kostenüberblick</h2><label class="fee">Gebühr je Schein <input id="fee" type="number" inputmode="decimal" min="0" max="5" step="0.05"> €</label></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="scroll"><table><thead><tr><th>Monat</th><th style="text-align:right">Scheine</th><th style="text-align:right">Kosten</th><th style="text-align:right">Gewinn</th><th style="text-align:right">Bilanz</th></tr></thead><tbody id="months"></tbody></table></div>
+  <p class="hint" id="costnote"></p>
+ </div>
  <div class="tips" id="mytips"></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap lower" style="padding-top:clamp(24px,4vw,40px)">
@@ -267,8 +283,28 @@ function result(tp){const dr=D.find(d=>d[0]===tp.date)||(MAN[tp.date]?[tp.date,M
  const hits=tp.nums.filter(x=>dr[1].includes(x));const szok=tp.sz!==null&&tp.sz===dr[2];const rows=tipRows(tp);let wins=null;
  if(rows){wins={};rows.forEach(r=>{const h=r.filter(x=>dr[1].includes(x)).length;const kk=KL.find(([a,s])=>a===h&&s===(szok?1:0));if(kk)wins[kk[2]]=(wins[kk[2]]||0)+1})}
  return {dr,hits,szok,wins,manual:!!dr[3]}}
+let FEE=LS.get("zr-fee",0.5);
+const MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+function trackWin(tp,r){if(!r||!r.wins)return;let v;
+ if(!Object.keys(r.wins).length)v=0;
+ else if(Q&&Q.date===tp.date&&Q.classes){v=0;for(const k in r.wins){const q=qOf(+k);if(q&&q.quote>0)v+=q.quote*r.wins[k]}}
+ if(v!==undefined&&tp.won!==v){tp.won=Math.round(v*100)/100;LS.set("zr-tips",TIPS)}}
+function renderCosts(){
+ $("costs").hidden=!TIPS.length;if(!TIPS.length)return;
+ const cost=tp=>tp.t*1.2+FEE;
+ const agg=a=>{const s={n:a.length,stake:0,fee:0,won:0,open:0,pend:0};a.forEach(tp=>{s.stake+=tp.t*1.2;s.fee+=FEE;if(typeof tp.won==="number")s.won+=tp.won;else if(result(tp))s.open++;else s.pend++});s.cost=s.stake+s.fee;s.bal=s.won-s.cost;return s};
+ const T=agg(TIPS);
+ const k=(l,v,c="")=>`<div class="kpi ${c}"><span>${l}</span><b>${v}</b></div>`;
+ $("kpis").innerHTML=k("Scheine",de(T.n))+k("Einsatz",eurF(T.stake))+k("Gebühren",eurF(T.fee))+k("Kosten gesamt",eurF(T.cost))+k("Gewinne",eurF(T.won),T.won>0?"pos":"")+k("Bilanz",(T.bal>=0?"+":"−")+eurF(Math.abs(T.bal)),T.bal>=0?"pos":"neg");
+ const by={};TIPS.forEach(tp=>(by[tp.date.slice(0,7)]=by[tp.date.slice(0,7)]||[]).push(tp));
+ $("months").innerHTML=Object.keys(by).sort().reverse().map(m=>{const s=agg(by[m]);return `<tr><td>${MON[+m.slice(5)-1]} ${m.slice(0,4)}</td><td class="num">${s.n}</td><td class="num">${eurF(s.cost)}</td><td class="num">${eurF(s.won)}</td><td class="num ${s.bal>=0?"pos":"neg"}">${(s.bal>=0?"+":"−")+eurF(Math.abs(s.bal))}</td></tr>`}).join("");
+ const notes=["Einsatz 1,20 € je Tipp. Die Gebühr je Schein hängt von deiner Lottogesellschaft ab, du kannst sie oben anpassen. Spiel 77 und Super 6 sind nicht enthalten."];
+ if(T.pend)notes.push(`${T.pend} ${T.pend===1?"Schein ist":"Scheine sind"} noch nicht gezogen.`);
+ if(T.open)notes.push(`Bei ${T.open} ${T.open===1?"Schein":"Scheinen"} mit Gewinn fehlt noch die Quote, der Betrag kommt mit den Quoten von lotto.de dazu.`);
+ $("costnote").textContent=notes.join(" ");
+}
 function renderTips(){
- const box=$("mytips");
+ const box=$("mytips");TIPS.forEach(tp=>trackWin(tp,result(tp)));renderCosts();
  if(!TIPS.length){box.innerHTML=`<div class="panel empty">Noch keine Tipps gespeichert. Zieh oben Zahlen oder kreuz sie selbst an, wähl die Ziehung und tippe auf „Tipp speichern“.</div>`;return}
  const sorted=TIPS.slice().sort((a,b)=>b.date.localeCompare(a.date));
  box.innerHTML=sorted.map(tp=>{const r=result(tp);
@@ -352,6 +388,8 @@ function playAgain(id){const tp=TIPS.find(x=>x.id===id);if(!tp)return;
  $("savemsg").textContent=`Tipp vom ${fmtD(tp.date)} geladen. Zum Ändern im Tippfeld eine Zahl abwählen und eine neue antippen, dann speichern.`;
  $("savebox").closest(".panel").scrollIntoView({behavior:"smooth",block:"start"})}
 $("mytips").addEventListener("click",e=>{const a=e.target.closest(".again");if(a){playAgain(a.dataset.again);return}const b=e.target.closest(".del");if(!b)return;if(b.dataset.armed){TIPS=TIPS.filter(x=>x.id!==b.dataset.id);LS.set("zr-tips",TIPS);renderTips()}else{b.dataset.armed=1;b.textContent="Wirklich löschen?"}});
+$("fee").value=FEE;
+$("fee").addEventListener("change",()=>{const v=parseFloat(String($("fee").value).replace(",","."));FEE=isFinite(v)&&v>=0?v:0.5;LS.set("zr-fee",FEE);renderCosts()});
 $("mytips").addEventListener("submit",e=>{e.preventDefault();const f=e.target;const nums=(f.elements[0].value.match(/\d+/g)||[]).map(Number).filter(x=>x>=1&&x<=49);const sz=parseInt(f.elements[1].value,10);
  if(new Set(nums).size!==6||!(sz>=0&&sz<=9)){f.elements[0].setCustomValidity("6 verschiedene Zahlen von 1 bis 49 und eine Superzahl 0 bis 9");f.elements[0].reportValidity();f.elements[0].setCustomValidity("");return}
  MAN[f.dataset.date]=[nums.sort((a,b)=>a-b),sz];LS.set("zr-manual",MAN);renderTips()});
