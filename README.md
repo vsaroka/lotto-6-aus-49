@@ -11,4 +11,5 @@ Wichtig: Jede Ziehung ist unabhängig, jede Zahl hat immer dieselbe Chance von 6
 ## Daten-Update und gespeicherte Tipps
 
 - `draws.json` wird nach jeder Ziehung (Mi/Sa) automatisch von der GitHub Action `Ziehungen aktualisieren` neu erzeugt (`scripts/update_draws.py`). Die Seite lädt diese Datei beim Start, die in `index.html` eingebauten Daten sind nur die Reserve.
+- `data/history.json` enthält alle Ziehungen seit 1955 (gleiches Skript). Damit prüft die App bei der Tippabgabe und bei jedem gespeicherten Tipp, ob die Zahlen schon einmal 5 oder 6 Richtige hatten.
 - Gespeicherte Tipps liegen im Browser-Speicher (localStorage) des jeweiligen Geräts.
