@@ -120,6 +120,10 @@ input{font:16px Archivo,sans-serif;min-height:44px;padding:8px 10px;border:1px s
 .drawn b{color:var(--ink);font-variant-numeric:tabular-nums}
 .verd{margin:0;font-size:15px}
 .verd.win{color:var(--g);font-weight:700}
+.hist{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.45}
+.hist p{margin:2px 0 0}
+.hist b{color:var(--ink)}
+.hist summary{cursor:pointer;color:var(--ink)}
 .jp-box{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;background:var(--brand);color:#fff;border-radius:6px;padding:10px 16px;margin:-8px 0 24px}
 .jp-box span{font-size:14px}
 .jp-box strong{font-size:22px;font-weight:800;font-stretch:112%}
@@ -210,6 +214,7 @@ tr.jp td{font-weight:700;color:var(--brand)}
    <p class="hint" id="selfhint" hidden>Tippe im Tippfeld auf deine Zahlen. <span id="selfcount"></span></p>
    <div class="balls" id="picked"></div>
    <p class="hint" id="pickinfo"></p>
+   <div class="hist" id="histinfo" hidden></div>
    <div class="save" id="savebox">
     <h2 style="margin:16px 0 10px">Tipp speichern</h2>
     <div class="form">
@@ -294,6 +299,22 @@ function result(tp){const dr=D.find(d=>d[0]===tp.date)||(MAN[tp.date]?[tp.date,M
  const hits=tp.nums.filter(x=>dr[1].includes(x));const szok=tp.sz!==null&&tp.sz===dr[2];const rows=tipRows(tp);let wins=null;
  if(rows){wins={};rows.forEach(r=>{const h=r.filter(x=>dr[1].includes(x)).length;const kk=KL.find(([a,s])=>a===h&&s===(szok?1:0));if(kk)wins[kk[2]]=(wins[kk[2]]||0)+1})}
  return {dr,hits,szok,wins,manual:!!dr[3]}}
+// Gesamtes Archiv seit 1955 (data/history.json), um die letzten Ziehungen aus D ergänzt.
+let H=null;const HC={};
+const allDraws=()=>{if(!H)return null;const l=H[H.length-1][0];return H.concat(D.filter(d=>d[0]>l))};
+function history(tp){const A=allDraws();if(!A)return null;const key=tp.n+"/"+tp.t+(tp.teil?"t":"")+":"+tp.nums.join(",")+":"+A.length;if(HC[key])return HC[key];
+ const rows=tp.n===6||tp.teil?tipRows(tp):null,hits=[];
+ for(const d of A){let h;if(rows){h=0;for(const r of rows){let c=0;for(const x of r)if(d[1].includes(x))c++;if(c>h)h=c}}else{h=0;for(const x of tp.nums)if(d[1].includes(x))h++;h=Math.min(h,6)}
+  if(h>=4)hits.push([d[0],h,d[2]])}
+ return HC[key]={hits,n:A.length,first:A[0][0]}}
+// Wie oft hatten diese Zahlen im Archiv 6, 5 oder 4 Richtige, und wann?
+function histHTML(tp){const r=history(tp);if(!r)return "";
+ const sz=h=>tp.sz!==null&&h[2]===tp.sz?" + SZ":"";
+ const dates=a=>a.slice().reverse().map(h=>fmtD(h[0])+sz(h));
+ const sys=tp.n>6?(tp.teil&&!PLANS[tp.n+"/"+tp.t]?" Gezählt: Richtige unter deinen Zahlen.":" Gezählt: bester Tipp des Systems je Ziehung."):"";
+ const line=k=>{const a=r.hits.filter(h=>h[1]===k);if(!a.length)return `<p>${k} Richtige: nie</p>`;const d=dates(a);
+  return d.length<=6?`<p><b>${k} Richtige: ${a.length}×</b> (${d.join(", ")})</p>`:`<details><summary><b>${k} Richtige: ${a.length}×</b>, zuletzt ${d.slice(0,3).join(", ")}</summary><p>${d.join(", ")}</p></details>`};
+ return `<p>Archiv: ${de(r.n)} Ziehungen seit ${fmtD(r.first)}.${sys}</p>${line(6)}${line(5)}${line(4)}`}
 let FEE=LS.get("zr-fee",0.5);
 const MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
 function trackWin(tp,r){if(!r||!r.wins)return;let v;
@@ -324,7 +345,7 @@ function renderTips(){
   if(!r){res=`<p class="pend">Ziehung noch nicht ausgewertet.</p><form class="man" data-date="${tp.date}"><input inputmode="numeric" placeholder="Gewinnzahlen, z. B. 3 12 19 27 33 41" aria-label="Gewinnzahlen"><input inputmode="numeric" class="mz" placeholder="SZ" aria-label="Superzahl"><button class="btn" type="submit">Prüfen</button></form>`}
   else{const w=r.wins;const ws=w?Object.keys(w).sort((a,b)=>a-b).map(k=>`${w[k]}× Klasse ${k} (${ODDS[k-1][1]})`).join(", "):"";
    res=`<p class="drawn">Gezogen${r.manual?" (selbst eingetragen)":""}: <b>${r.dr[1].join(" ")}</b> · Superzahl <b>${r.dr[2]}</b></p><p class="verd ${w&&Object.keys(w).length?"win":""}">${r.hits.length} Richtige unter deinen Zahlen${tp.sz!==null?(r.szok?", Superzahl richtig":", Superzahl falsch"):""}. ${w===null?"Gewinnklassen für dieses Teilsystem kann die App ohne Spielplan nicht berechnen.":Object.keys(w).length?"Gewinn: "+ws+"."+money(tp.date,w):"Leider kein Gewinn."}</p>`}
-  return `<article class="panel tipc"><div class="tiph"><b>${lab(tp.date)}</b><span>${esc(tp.name)}${tp.t>1?" · "+de(tp.t)+" Tipps":""}</span><button class="del" type="button" data-id="${tp.id}" aria-label="Tipp löschen">Löschen</button></div><button class="btn again" type="button" data-again="${tp.id}">Erneut spielen</button><div class="balls">${balls}</div>${res}</article>`}).join("")}
+  return `<article class="panel tipc"><div class="tiph"><b>${lab(tp.date)}</b><span>${esc(tp.name)}${tp.t>1?" · "+de(tp.t)+" Tipps":""}</span><button class="del" type="button" data-id="${tp.id}" aria-label="Tipp löschen">Löschen</button></div><button class="btn again" type="button" data-again="${tp.id}">Erneut spielen</button><div class="balls">${balls}</div>${res}${(h=>h?`<div class="hist">${h}</div>`:"")(histHTML(tp))}</article>`}).join("")}
 function updateInfo(note=""){
  const {n,t,teil}=spiel();
  const eur=(t*1.2).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -332,6 +353,7 @@ function updateInfo(note=""){
  const pl=PLANS[n+"/"+t];
  $("plan").hidden=!(pl&&picks.length===n);
  if(pl&&picks.length===n){$("plann").textContent=t;$("plantips").innerHTML=pl.map((tp,i)=>`<div class="tip"><span class="dd">${i+1}</span>${tp.map(p=>`<span>${picks[p-1]}</span>`).join("")}</div>`).join("")+`<p class="hint">Offizieller Spielplan aus der Systembroschüre LOTTO 6aus49 (Lotto Thüringen, Stand Oktober 2022), auf deine Zahlen angewendet.</p>`}
+ const hv=picks.length===n?histHTML({nums:picks,n,t,teil,sz:null}):"";$("histinfo").hidden=!hv;$("histinfo").innerHTML=hv;
  $("selfcount").textContent=`${picks.length} von ${n} angekreuzt.`;
  $("save").disabled=picks.length!==n;$("savemsg").textContent=picks.length===n?"":`Erst ${n} Zahlen wählen.`;
 }
@@ -443,6 +465,7 @@ fetch("draws.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(useDraws
  // Eigene Daten noch nicht auf Stand: direkt bei LottOrakel-Data nachsehen.
  fetch("https://raw.githubusercontent.com/enoks/LottOrakel-Data/main/draws.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(!Array.isArray(j))return;const cut=D[0][0];useDraws(j.filter(d=>d.date>=cut&&d.superzahl!=null).map(d=>[d.date,d.numbers.slice().sort((a,b)=>a-b),d.superzahl]))}).catch(()=>{});
 });
+fetch("data/history.json").then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length>4000){H=j;updateInfo();renderTips()}}).catch(()=>{});
 fetch("quotes.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.date){Q=j;renderOdds();renderTips()}}).catch(()=>{});
 }
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
