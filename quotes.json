@@ -1,6 +1,6 @@
 {
  "source": "lotto.de",
- "fetched": "2026-12-31T07:10Z",
+ "fetched": "2026-12-31T15:39Z",
  "date": "2026-12-30",
  "numbers": [
   4,
@@ -59,6 +59,10 @@
   }
  ],
  "jackpot_fields": {
+  ".game77.jackpotCurrently": 409525,
+  ".game77.jackpotNew": 1,
+  ".game77.jackpotNewDecimal": 1000000,
+  ".game77.oddsCollection[0].jackpot": 409525,
   ".jackpotClass2New": 2,
   ".jackpotCurrently": 10033786.2,
   ".jackpotNew": 13,
