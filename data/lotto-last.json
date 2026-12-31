@@ -52,29 +52,156 @@
   "jackpotCurrently": null,
   "jackpotNew": null,
   "jackpotNewDecimal": null,
-  "lastDataChange": 1798651441000,
+  "lastDataChange": 1798699442000,
   "numbers": "5958356",
   "oddsCollection": null,
   "oddsGenerationDate": null,
   "oddsRevision": null,
-  "totalBetRevision": null,
-  "totalWinningsRevision": null,
+  "totalBetRevision": 1,
+  "totalWinningsRevision": 1,
   "winningNumbersRevision": 1
  },
- "gameAmount": null,
+ "gameAmount": 26470731.6,
  "gameType": {
   "id": 1,
   "name": "LOTTO 6aus49 Mittwoch"
  },
  "id": 7280,
- "jackpotClass2New": null,
- "jackpotCurrently": null,
- "jackpotNew": null,
- "lastDataChange": 1798652041000,
- "oddsCollection": null,
- "oddsGenerationDate": null,
- "oddsRevision": null,
- "profitDistribution": null,
+ "jackpotClass2New": 2,
+ "jackpotCurrently": 10033786.2,
+ "jackpotNew": 13,
+ "lastDataChange": 1798700402000,
+ "oddsCollection": [
+  {
+   "id": 53418,
+   "jackpot": 10033786.2,
+   "numberOfWinners": 0,
+   "odds": 0,
+   "winningClass": 1,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 1
+    },
+    "winningClassName": "6 Richtige + SZ",
+    "winningClassShortName": "6 + SZ"
+   }
+  },
+  {
+   "id": 53421,
+   "jackpot": 0,
+   "numberOfWinners": 2,
+   "odds": 698524.2,
+   "winningClass": 2,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 2
+    },
+    "winningClassName": "6 Richtige",
+    "winningClassShortName": "6"
+   }
+  },
+  {
+   "id": 53424,
+   "jackpot": 0,
+   "numberOfWinners": 59,
+   "odds": 8208.6,
+   "winningClass": 3,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 3
+    },
+    "winningClassName": "5 Richtige + SZ",
+    "winningClassShortName": "5 + SZ"
+   }
+  },
+  {
+   "id": 53427,
+   "jackpot": 0,
+   "numberOfWinners": 615,
+   "odds": 2347.3,
+   "winningClass": 4,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 4
+    },
+    "winningClassName": "5 Richtige",
+    "winningClassShortName": "5"
+   }
+  },
+  {
+   "id": 53430,
+   "jackpot": 0,
+   "numberOfWinners": 3058,
+   "odds": 130.9,
+   "winningClass": 5,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 5
+    },
+    "winningClassName": "4 Richtige + SZ",
+    "winningClassShortName": "4 + SZ"
+   }
+  },
+  {
+   "id": 53433,
+   "jackpot": 0,
+   "numberOfWinners": 25614,
+   "odds": 37,
+   "winningClass": 6,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 6
+    },
+    "winningClassName": "4 Richtige",
+    "winningClassShortName": "4"
+   }
+  },
+  {
+   "id": 53436,
+   "jackpot": 0,
+   "numberOfWinners": 46343,
+   "odds": 17.4,
+   "winningClass": 7,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 7
+    },
+    "winningClassName": "3 Richtige + SZ",
+    "winningClassShortName": "3 + SZ"
+   }
+  },
+  {
+   "id": 53439,
+   "jackpot": 0,
+   "numberOfWinners": 394303,
+   "odds": 9.7,
+   "winningClass": 8,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 8
+    },
+    "winningClassName": "3 Richtige",
+    "winningClassShortName": "3"
+   }
+  },
+  {
+   "id": 53442,
+   "jackpot": 0,
+   "numberOfWinners": 322734,
+   "odds": 6,
+   "winningClass": 9,
+   "winningClassDescription": {
+    "winningClassDescriptionPK": {
+     "winningClass": 9
+    },
+    "winningClassName": "2 Richtige + SZ",
+    "winningClassShortName": "2 + SZ"
+   }
+  }
+ ],
+ "oddsGenerationDate": 1798700401000,
+ "oddsRevision": 1,
+ "profitDistribution": 13235365.8,
  "super6": {
   "currency": {
    "id": 1,
@@ -90,18 +217,18 @@
   "jackpotCurrently": null,
   "jackpotNew": null,
   "jackpotNewDecimal": null,
-  "lastDataChange": 1798651142000,
+  "lastDataChange": 1798700041000,
   "numbers": "983114",
   "oddsCollection": null,
-  "oddsGenerationDate": null,
+  "oddsGenerationDate": 1798701901000,
   "oddsRevision": null,
-  "totalBetRevision": null,
-  "totalWinningsRevision": null,
+  "totalBetRevision": 1,
+  "totalWinningsRevision": 1,
   "winningNumbersRevision": 1
  },
  "superNumber": 8,
  "superNumber2": null,
- "totalBetRevision": null,
- "totalWinningsRevision": null,
+ "totalBetRevision": 1,
+ "totalWinningsRevision": 1,
  "winningNumbersRevision": 1
 }

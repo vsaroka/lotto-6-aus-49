@@ -1,16 +1,16 @@
 {
  "source": "lotto.de",
- "fetched": "2026-12-30T22:44Z",
- "date": "2026-12-26",
+ "fetched": "2026-12-31T07:10Z",
+ "date": "2026-12-30",
  "numbers": [
+  4,
+  9,
   13,
-  14,
-  17,
-  40,
-  45,
-  48
+  21,
+  32,
+  41
  ],
- "superzahl": 0,
+ "superzahl": 8,
  "classes": [
   {
    "klasse": 1,
@@ -20,50 +20,49 @@
   {
    "klasse": 2,
    "gewinner": 2,
-   "quote": 1830196.2
+   "quote": 698524.2
   },
   {
    "klasse": 3,
-   "gewinner": 27,
-   "quote": 29676.8
+   "gewinner": 59,
+   "quote": 8208.6
   },
   {
    "klasse": 4,
-   "gewinner": 367,
-   "quote": 6507.9
+   "gewinner": 615,
+   "quote": 2347.3
   },
   {
    "klasse": 5,
-   "gewinner": 1919,
-   "quote": 345.2
+   "gewinner": 3058,
+   "quote": 130.9
   },
   {
    "klasse": 6,
-   "gewinner": 22713,
-   "quote": 69.1
+   "gewinner": 25614,
+   "quote": 37.0
   },
   {
    "klasse": 7,
-   "gewinner": 41784,
-   "quote": 32.0
+   "gewinner": 46343,
+   "quote": 17.4
   },
   {
    "klasse": 8,
-   "gewinner": 468129,
-   "quote": 13.5
+   "gewinner": 394303,
+   "quote": 9.7
   },
   {
    "klasse": 9,
-   "gewinner": 338824,
+   "gewinner": 322734,
    "quote": 6.0
   }
  ],
  "jackpot_fields": {
-  ".game77.jackpotNewDecimal": 400000,
-  ".jackpotClass2New": 1,
-  ".jackpotCurrently": 8048481.4,
-  ".jackpotNew": 10,
-  ".oddsCollection[0].jackpot": 8048481.4
+  ".jackpotClass2New": 2,
+  ".jackpotCurrently": 10033786.2,
+  ".jackpotNew": 13,
+  ".oddsCollection[0].jackpot": 10033786.2
  },
- "next_jackpot": 10.0
+ "next_jackpot": 13.0
 }
